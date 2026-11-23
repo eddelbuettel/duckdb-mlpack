@@ -39,8 +39,6 @@ void MlpackRandomForestTrainTableFunction(ClientContext &context, TableFunctionI
 	bool verbose = get_setting<bool>(context, "mlpack_verbose");
 	bool silent = get_setting<bool>(context, "mlpack_silent");
 
-	if (verbose)
-		std::cout << "MlpackAdaboostFunction\n";
 	auto &resdata = const_cast<MlpackModelData &>(data_p.bind_data->Cast<MlpackModelData>());
 
 	// if we have been called, return nothing
