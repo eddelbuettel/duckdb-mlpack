@@ -12,8 +12,14 @@ set -o pipefail
 ## call such as
 ##  sed -i -e 's|https://eddelbuettel.github.io/duckdb-mlpack|docs|' sampleCall.sh
 ## should help. Adjust 'docs' as needed to your local path.
+##
+## To use it with a release build of the mlpack extension use
+##   INSTALL mlpack from community;
+##   LOAD mlpack;
+##
+## To run the locally built duckdb, pipe into 'build/release/duckdb -unsigned'
 
-function setup {
+function setup_local {
     cat <<EOF | build/release/duckdb -unsigned
 INSTALL AND LOAD httpfs;
 INSTALL AND LOAD 'build/release/extension/mlpack/mlpack.duckdb_extension';
@@ -21,11 +27,21 @@ select function_name, description, parameters, examples from duckdb_functions() 
 EOF
 }
 
+function setup {
+    cat <<EOF | duckdb
+INSTALL AND LOAD httpfs;
+INSTALL mlpack FROM community;
+LOAD mlpack;
+select function_name, description, parameters, examples from duckdb_functions() where function_name like 'mlpack_%';
+EOF
+}
+
 function adaboost {
-    cat <<EOF | build/release/duckdb
+    cat <<EOF | duckdb
 -- this is needed if you test the locally built extension
-SET autoinstall_known_extensions=1;
-SET autoload_known_extensions=1;
+-- SET autoinstall_known_extensions=1;
+-- SET autoload_known_extensions=1;
+LOAD mlpack;
 -- create tables of 'features' and 'labels' followed by override parameters and a model table
 CREATE TABLE X AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/iris.csv');
 CREATE TABLE Y AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/iris_labels.csv');
@@ -51,10 +67,11 @@ EOF
 }
 
 function linear_regression {
-    cat <<EOF | build/release/duckdb
+    cat <<EOF | duckdb
 -- this is needed if you test the locally built extension
-SET autoinstall_known_extensions=1;
-SET autoload_known_extensions=1;
+-- SET autoinstall_known_extensions=1;
+-- SET autoload_known_extensions=1;
+LOAD mlpack;
 CREATE TABLE X AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/trees_x.csv');
 CREATE TABLE Y AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/trees_y.csv');
 CREATE TABLE Z (name VARCHAR, value VARCHAR);
@@ -79,32 +96,11 @@ DROP TABLE M;
 EOF
 }
 
-function linear_regression_larger {
-    cat <<EOF | build/release/duckdb
--- this is needed if you test the locally built extension
-SET autoinstall_known_extensions=1;
-SET autoload_known_extensions=1;
-CREATE TABLE X AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/covertype_small_features.csv.gz');
-CREATE TABLE Y AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data//covertype_small_labels.csv.gz');
-CREATE TABLE Z (name VARCHAR, value VARCHAR);
-INSERT INTO Z VALUES ('intercept', 'false'), ('lambda', '0.05');
-CREATE TABLE M (key VARCHAR, json VARCHAR);
-
-CREATE TEMP TABLE A AS SELECT * FROM mlpack_linear_regression_fit('X', 'Y', 'Z', 'M');
-SELECT * FROM M WHERE key = 'coefficients';
-
-DROP TABLE X;
-DROP TABLE Y;
-DROP TABLE Z;
-DROP TABLE M;
-
-EOF
-}
-
 function logistic_regression {
-    cat <<EOF | build/release/duckdb
-SET autoinstall_known_extensions=1;
-SET autoload_known_extensions=1;
+    cat <<EOF | duckdb
+-- SET autoinstall_known_extensions=1;
+-- SET autoload_known_extensions=1;
+LOAD mlpack;
 CREATE TABLE X AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/logistic_x.csv');
 CREATE TABLE Y AS SELECT * FROM read_csv('https://eddelbuettel.github.io/duckdb-mlpack/data/logistic_y.csv');
 CREATE TABLE Z (name VARCHAR, value VARCHAR);
@@ -124,8 +120,9 @@ SELECT * FROM B;
 EOF
 }
 
-setup
-adaboost
+# either setup_local (against current build directory) or setup
+#setup_local
+#setup
+#adaboost
 #linear_regression
-#linear_regression_larger
-#logistic_regression
+logistic_regression
