@@ -194,5 +194,4 @@ void MlpackRandomForestProbabilityTableFunction(ClientContext &context, TableFun
 	resdata.data_returned = true; // mark that we have been called
 }
 
-
 } // namespace duckdb
