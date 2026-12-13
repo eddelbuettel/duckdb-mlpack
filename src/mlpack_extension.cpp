@@ -117,6 +117,9 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "random_forest_pred", MlpackRandomForestPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit random forest 'model'.");
+	RegisterPredictFunction(loader, "random_forest_prob", MlpackRandomForestProbabilityTableFunction,
+	                        MlpackPredictTableBindDouble,
+	                        "Classification probabilities given 'new_data' and previously-fit random forest 'model'.");
 
 	// Register bayesian linear regression example fit and prediction
 	RegisterTrainFunction(

@@ -155,4 +155,44 @@ void MlpackRandomForestPredictTableFunction(ClientContext &context, TableFunctio
 	resdata.data_returned = true; // mark that we have been called
 }
 
+void MlpackRandomForestProbabilityTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output) {
+	bool verbose = get_setting<bool>(context, "mlpack_verbose");
+	auto &resdata = const_cast<MlpackModelData &>(data_p.bind_data->Cast<MlpackModelData>());
+
+	// if we have been called, return nothing
+	if (resdata.data_returned) {
+		output.SetChildCardinality(0);
+		if (verbose)
+			std::cout << "  done\n";
+		return;
+	}
+
+	// Explanatory variables i.e. 'features'
+	arma::mat dataset = get_armadillo_matrix_transposed<double>(context, resdata.features);
+	if (verbose)
+		dataset.print("dataset");
+
+	auto model = retrieve_model(context, resdata.model);
+	if (verbose)
+		std::cout << model << std::endl;
+
+	mlpack::RandomForest rf;
+	UnserializeObject<mlpack::RandomForest<>>(model, rf);
+
+	auto n = dataset.n_cols; // cols not rows because transposed
+	arma::Row<size_t> classifiedvalues(n);
+	arma::mat probabilities;
+	rf.Classify(dataset, classifiedvalues, probabilities);
+	if (verbose)
+		probabilities.print("predicted");
+
+	output.SetChildCardinality(n);
+	for (idx_t i = 0; i < n; i++) {
+		output.data[0].SetValue(i, probabilities.col(i).max());
+	}
+
+	resdata.data_returned = true; // mark that we have been called
+}
+
+
 } // namespace duckdb

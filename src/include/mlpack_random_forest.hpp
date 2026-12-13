@@ -12,4 +12,6 @@ void MlpackRandomForestTrainTableFunction(ClientContext &context, TableFunctionI
 
 void MlpackRandomForestPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
+void MlpackRandomForestProbabilityTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+
 } // namespace duckdb
