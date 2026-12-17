@@ -49,6 +49,9 @@ include_directories(src/include)
 include_directories(${MLPACK_INCLUDE_DIRS})
 
 set(EXTENSION_SOURCES
+    src/mlpack_binding_rf_train.cpp
+    src/mlpack_binding_rf_classify.cpp
+    src/mlpack_binding_rf_probabilities.cpp
     src/duckdb_utilities.cpp
     src/mlpack_adaboost.cpp
     src/mlpack_bayesian_linear_regression.cpp

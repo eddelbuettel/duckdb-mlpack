@@ -199,7 +199,9 @@ set(OPENBLAS_VERSION "0.3.29")
 set(ARMADILLO_FETCH_VERSION "12.6.5")
 set(ENSMALLEN_FETCH_VERSION "latest")
 set(CEREAL_FETCH_VERSION "1.3.2")
-set(MLPACK_FETCH_VERSION "latest")
+## TODO fall back to latest
+#set(MLPACK_FETCH_VERSION "latest")
+set(MLPACK_FETCH_VERSION "4.8.0")
 
 # Set required standard to C++17, if it's not already set.
 if (NOT CMAKE_CXX_STANDARD)
