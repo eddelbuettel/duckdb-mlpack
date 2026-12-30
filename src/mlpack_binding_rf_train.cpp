@@ -87,7 +87,9 @@ void MlpackBindingRandomForestTrainTableFunction(ClientContext &context, TableFu
   // output_model
   auto model = p.Get<mlpack::RandomForestModel*>("output_model");
   std::string sermod = SerializeObject<mlpack::RandomForestModel>(*model);
-  store_model(context, resdata.model, sermod);
+  output.SetChildCardinality(1);
+  output.data[0].SetValue(0, "model");
+  output.data[1].SetValue(0, sermod);
   resdata.data_returned = true; // mark that we have been called
 }
 

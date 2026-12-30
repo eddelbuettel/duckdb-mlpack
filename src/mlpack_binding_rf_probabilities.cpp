@@ -16,13 +16,16 @@ void MlpackBindingRandomForestProbabilitiesTableFunction(ClientContext &context,
     return;
   }
 
+  // Access parameters from corresponding table
+  std::map<std::string, std::string> params = get_parameters(context, resdata.parameters);
+
   // Create an empty parameters object that we will fill...
   mlpack::util::Params p(mlpack::IO::Parameters("random_forest_probabilities"));
   // Create an empty timers object we'll pass to the binding.
   mlpack::util::Timers t;
 
   // input_model
-  std::string jsonmodel = retrieve_model(context, resdata.model); 
+  std::string jsonmodel = retrieve_model(context, resdata.model);
   mlpack::RandomForestModel model;
   UnserializeObject<mlpack::RandomForestModel>(jsonmodel, model);
   p.Get<mlpack::RandomForestModel*>("input_model") = &model;
@@ -34,6 +37,23 @@ void MlpackBindingRandomForestProbabilitiesTableFunction(ClientContext &context,
   p.Get<arma::mat>("test") = dataset;
   p.SetPassed("test");
 
+#if 0
+  // Row<size_t>, required: test_labels
+  // Dependent variable i.e. 'test_labels'
+  // double here because of macos arm64 linker for duckdb.
+  arma::Row<double> vecdbl = get_armadillo_row<double>(context, resdata.labels);
+  arma::Row<size_t> vec = arma::conv_to<arma::Row<size_t>>::from(vecdbl);
+  if (arma::min(vec) != 0)
+    vec = vec - 1;
+  p.Get<arma::Row<size_t>>("test_labels") = vec;
+  p.SetPassed("test_labels");
+#endif
+
+  // standard option: verbose
+  if (params.count("verbose") > 0) {
+     p.Get<bool>("verbose") = (params["verbose"] == "true" ? true : false);
+     p.SetPassed("verbose");
+  }
 
   // Now call the binding.
   random_forest_probabilities(p, t);
