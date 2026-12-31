@@ -102,6 +102,16 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "adaboost_pred", MlpackAdaboostPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit adaboost 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_adaboost_train", MlpackBindingAdaboostTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Trains adaboost classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(loader, "binding_adaboost_pred", MlpackBindingAdaboostClassifyTableFunction,
+								   MlpackBindingPredictTableBindInt,
+								   "Predicts classification given previously-fit adaboost 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_adaboost_prob", MlpackBindingAdaboostProbabilitiesTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Classification probabilities given previously-fit adaboost 'model', 'new_data' and 'parameters'.");
 
 	// Register kmeans example clustering function
 	RegisterMlpackTableFunction(
@@ -207,6 +217,16 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "decision_tree_pred", MlpackDecisionTreePredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit decision tree 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_decision_tree_train", MlpackBindingDecisionTreeTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Trains decision tree classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(loader, "binding_decision_tree_pred", MlpackBindingDecisionTreeClassifyTableFunction,
+								   MlpackBindingPredictTableBindInt,
+								   "Predicts classification given previously-fit decision tree 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_decision_tree_prob", MlpackBindingDecisionTreeProbabilitiesTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Classification probabilities given previously-fit decision tree 'model', 'new_data' and 'parameters'.");
 
 	// Register softmax regression example fit and prediction function
 	RegisterTrainFunction(

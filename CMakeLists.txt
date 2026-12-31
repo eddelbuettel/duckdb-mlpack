@@ -49,6 +49,12 @@ include_directories(src/include)
 include_directories(${MLPACK_INCLUDE_DIRS})
 
 set(EXTENSION_SOURCES
+    src/mlpack_binding_adaboost_train.cpp
+    src/mlpack_binding_adaboost_classify.cpp
+    src/mlpack_binding_adaboost_probabilities.cpp
+    src/mlpack_binding_decision_tree_train.cpp
+    src/mlpack_binding_decision_tree_classify.cpp
+    src/mlpack_binding_decision_tree_probabilities.cpp
     src/mlpack_binding_logistic_regression_train.cpp
     src/mlpack_binding_logistic_regression_classify.cpp
     src/mlpack_binding_logistic_regression_probabilities.cpp

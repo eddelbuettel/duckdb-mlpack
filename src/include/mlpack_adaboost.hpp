@@ -12,4 +12,9 @@ void MlpackAdaboostTrainTableFunction(ClientContext &context, TableFunctionInput
 
 void MlpackAdaboostPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
+// Binding variants
+void MlpackBindingAdaboostTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingAdaboostClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingAdaboostProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+
 } // namespace duckdb

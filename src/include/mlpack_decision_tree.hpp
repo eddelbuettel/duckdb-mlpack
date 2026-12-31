@@ -12,4 +12,9 @@ void MlpackDecisionTreeTrainTableFunction(ClientContext &context, TableFunctionI
 
 void MlpackDecisionTreePredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
+// Binding variants
+void MlpackBindingDecisionTreeTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingDecisionTreeClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingDecisionTreeProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+
 } // namespace duckdb
