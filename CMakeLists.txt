@@ -52,6 +52,9 @@ set(EXTENSION_SOURCES
     src/mlpack_binding_logistic_regression_train.cpp
     src/mlpack_binding_logistic_regression_classify.cpp
     src/mlpack_binding_logistic_regression_probabilities.cpp
+    src/mlpack_binding_nbc_train.cpp
+    src/mlpack_binding_nbc_classify.cpp
+    src/mlpack_binding_nbc_probabilities.cpp
     src/mlpack_binding_rf_train.cpp
     src/mlpack_binding_rf_classify.cpp
     src/mlpack_binding_rf_probabilities.cpp

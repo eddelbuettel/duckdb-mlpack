@@ -186,6 +186,18 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "naive_bayes_pred", MlpackNaiveBayesPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit naive bayes 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_naive_bayes_train", MlpackBindingNbcTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Trains naive bayes classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(loader, "binding_naive_bayes_pred", MlpackBindingNbcClassifyTableFunction,
+								   MlpackBindingPredictTableBindInt,
+								   "Predicts classification given previously-fit naive bayes 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_naive_bayes_prob", MlpackBindingNbcProbabilitiesTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Classification probabilities given previously-fit naive bayes forest 'model', 'new_data' and 'parameters'.");
+
+
 
 	// Register decision tree example train and prediction function
 	RegisterTrainFunction(
