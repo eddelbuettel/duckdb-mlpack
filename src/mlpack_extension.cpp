@@ -244,6 +244,16 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "linear_svm_pred", MlpackLinearSVMPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit linear svm 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_linear_svm_train", MlpackBindingLinearSvmTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Trains linear svm classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(loader, "binding_linear_svm_pred", MlpackBindingLinearSvmClassifyTableFunction,
+								   MlpackBindingPredictTableBindInt,
+								   "Predicts classification given previously-fit linear svm 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_linear_svm_scores", MlpackBindingLinearSvmScoresTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Classification scores (not probabilities) given previously-fit linear svm 'model', 'new_data' and 'parameters'.");
 
 	// Register settings 'verbose' and 'silent'
 	auto &config = DBConfig::GetConfig(dbinstance);

@@ -12,4 +12,9 @@ void MlpackLinearSVMTrainTableFunction(ClientContext &context, TableFunctionInpu
 
 void MlpackLinearSVMPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
+// Binding variants
+void MlpackBindingLinearSvmTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingLinearSvmClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingLinearSvmScoresTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+
 } // namespace duckdb
