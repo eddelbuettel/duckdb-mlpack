@@ -140,7 +140,7 @@ static void LoadInternal(ExtensionLoader &loader) {
 	// Binding variants
 	RegisterBindingTrainFunction(
 	    loader, "binding_logistic_regression_train", MlpackBindingLogisticRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
-		"labels", "Trains logistoic regression classification of 'labels' given 'data' and 'parameters'.", "classification");
+		"labels", "Trains logistic regression classification of 'labels' given 'data' and 'parameters'.", "classification");
 	RegisterBindingPredictFunction(loader, "binding_logistic_regression_pred", MlpackBindingLogisticRegressionClassifyTableFunction,
 								   MlpackBindingPredictTableBindInt,
 								   "Predicts classification given previously-fit logistic regression 'model', 'new_data' and 'parameters'.");
@@ -236,6 +236,16 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "softmax_regression_pred", MlpackSoftmaxRegressionPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit softmax regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_softmax_regression_train", MlpackBindingSoftmaxRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Trains softmax regression classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(loader, "binding_softmax_regression_pred", MlpackBindingSoftmaxRegressionClassifyTableFunction,
+								   MlpackBindingPredictTableBindInt,
+								   "Predicts classification given previously-fit softmax regression 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_softmax_regression_prob", MlpackBindingSoftmaxRegressionProbabilitiesTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Classification probabilities given previously-fit softmax regression 'model', 'new_data' and 'parameters'.");
 
 	// Register linear svm example train and prediction function
 	RegisterTrainFunction(

@@ -67,6 +67,9 @@ set(EXTENSION_SOURCES
     src/mlpack_binding_rf_train.cpp
     src/mlpack_binding_rf_classify.cpp
     src/mlpack_binding_rf_probabilities.cpp
+    src/mlpack_binding_softmax_regression_train.cpp
+    src/mlpack_binding_softmax_regression_classify.cpp
+    src/mlpack_binding_softmax_regression_probabilities.cpp
     src/duckdb_utilities.cpp
     src/mlpack_adaboost.cpp
     src/mlpack_bayesian_linear_regression.cpp
