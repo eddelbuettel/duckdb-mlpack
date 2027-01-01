@@ -52,6 +52,8 @@ set(EXTENSION_SOURCES
     src/mlpack_binding_adaboost_train.cpp
     src/mlpack_binding_adaboost_classify.cpp
     src/mlpack_binding_adaboost_probabilities.cpp
+    src/mlpack_binding_bayesian_linear_regression_train.cpp
+    src/mlpack_binding_bayesian_linear_regression_predict.cpp
     src/mlpack_binding_decision_tree_train.cpp
     src/mlpack_binding_decision_tree_classify.cpp
     src/mlpack_binding_decision_tree_probabilities.cpp

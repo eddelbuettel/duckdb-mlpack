@@ -130,7 +130,7 @@ static void LoadInternal(ExtensionLoader &loader) {
 	// Binding variants
 	RegisterBindingTrainFunction(
 	    loader, "binding_linear_regression_fit", MlpackBindingLinearRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
-		"labels", "Fits linear regression classification of 'responses' given 'data' and 'parameters'.", "regression");
+		"labels", "Fits linear regression of 'responses' given 'data' and 'parameters'.", "regression");
 	RegisterBindingPredictFunction(loader, "binding_linear_regression_pred", MlpackBindingLinearRegressionPredictTableFunction,
 								   MlpackBindingPredictTableBindDouble,
 								   "Predicts responses given previously-fit linear regression 'model', 'new_data' and 'parameters'.");
@@ -188,6 +188,14 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    loader, "bayesian_linear_regression_pred", MlpackBayesianLinearRegressionPredictTableFunction,
 	    MlpackPredictTableBindInt,
 	    "Predicts responses given 'new_data' and previously-fit Bayesian linear regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_bayesian_linear_regression_fit", MlpackBindingBayesianLinearRegressionTrainTableFunction,
+		MlpackBindingTrainTableBindVarchar,
+		"labels", "Fits Bayesian linear regression of 'responses' given 'data' and 'parameters'.", "regression");
+	RegisterBindingPredictFunction(loader, "binding_bayesian_linear_regression_pred", MlpackBindingBayesianLinearRegressionPredictTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Predicts responses given previously-fit Bayesian linear regression 'model', 'new_data' and 'parameters'.");
 
 	// Register lars example fit and prediction
 	RegisterTrainFunction(loader, "lars_fit", MlpackLARSTrainTableFunction, MlpackTrainTableBindInt, "responses",
