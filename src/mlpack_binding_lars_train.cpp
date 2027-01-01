@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/lars/lars_train_main.cpp"
-#include "mlpack_lars.hpp"
+#include "mlpack_binding_lars_train.hpp"
 
 namespace duckdb {
 

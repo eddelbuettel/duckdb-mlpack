@@ -13,10 +13,4 @@ void MlpackBayesianLinearRegressionTrainTableFunction(ClientContext &context, Ta
 
 void MlpackBayesianLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p,
                                                         DataChunk &output);
-
-// Binding variants
-void MlpackBindingBayesianLinearRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p,
-															 DataChunk &output);
-void MlpackBindingBayesianLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p,
-															   DataChunk &output);
 } // namespace duckdb

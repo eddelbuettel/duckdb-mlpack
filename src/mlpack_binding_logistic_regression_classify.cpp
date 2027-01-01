@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/logistic_regression/logistic_regression_classify_main.cpp"
-#include "mlpack_logistic_regression.hpp"
+#include "mlpack_binding_logistic_regression_classify.hpp"
 
 namespace duckdb {
 
@@ -52,13 +52,12 @@ void MlpackBindingLogisticRegressionClassifyTableFunction(ClientContext &context
   logistic_regression_classify(p, t);
 
   // arma Row<size_t>: predictions
-  arma::Row<size_t> vec = p.Get<arma::Row<size_t>>("predictions");
-  idx_t n = vec.n_elem;
+  arma::Row<size_t> pred = p.Get<arma::Row<size_t>>("predictions");
+  idx_t n = pred.n_elem;
   output.SetChildCardinality(n);
   for (idx_t i = 0; i < n; i++) {
-    output.data[0].SetValue(i, (int32_t)vec[i]);
+    output.data[0].SetValue(i, (int32_t)pred[i]);
   }
-
   resdata.data_returned = true; // mark that we have been called
 }
 

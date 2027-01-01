@@ -12,9 +12,4 @@ void MlpackNaiveBayesTrainTableFunction(ClientContext &context, TableFunctionInp
 
 void MlpackNaiveBayesPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
-// Binding variants
-void MlpackBindingNbcTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
-void MlpackBindingNbcClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
-void MlpackBindingNbcProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
-
 } // namespace duckdb

@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/bayesian_linear_regression/bayesian_linear_regression_train_main.cpp"
-#include "mlpack_bayesian_linear_regression.hpp"
+#include "mlpack_binding_bayesian_linear_regression_train.hpp"
 
 namespace duckdb {
 

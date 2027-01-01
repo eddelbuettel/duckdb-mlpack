@@ -12,9 +12,4 @@ void MlpackLARSTrainTableFunction(ClientContext &context, TableFunctionInput &da
 
 void MlpackLARSPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
-// Binding variants
-void MlpackBindingLarsTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
-void MlpackBindingLarsPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
-
-
 } // namespace duckdb

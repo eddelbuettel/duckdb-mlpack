@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/logistic_regression/logistic_regression_probabilities_main.cpp"
-#include "mlpack_logistic_regression.hpp"
+#include "mlpack_binding_logistic_regression_probabilities.hpp"
 
 namespace duckdb {
 

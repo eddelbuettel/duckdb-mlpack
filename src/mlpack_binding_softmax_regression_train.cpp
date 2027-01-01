@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/softmax_regression/softmax_regression_train_main.cpp"
-#include "mlpack_softmax_regression.hpp"
+#include "mlpack_binding_softmax_regression_train.hpp"
 
 namespace duckdb {
 

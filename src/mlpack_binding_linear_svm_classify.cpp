@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/linear_svm/linear_svm_classify_main.cpp"
-#include "mlpack_linear_svm.hpp"
+#include "mlpack_binding_linear_svm_classify.hpp"
 
 namespace duckdb {
 

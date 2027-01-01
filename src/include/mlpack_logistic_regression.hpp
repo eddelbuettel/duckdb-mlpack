@@ -13,12 +13,4 @@ void MlpackLogisticRegressionTrainTableFunction(ClientContext &context, TableFun
 void MlpackLogisticRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p,
                                                   DataChunk &output);
 
-// Binding variants
-void MlpackBindingLogisticRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p,
-													   DataChunk &output);
-void MlpackBindingLogisticRegressionClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p,
-														  DataChunk &output);
-void MlpackBindingLogisticRegressionProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p,
-															   DataChunk &output);
-
 } // namespace duckdb

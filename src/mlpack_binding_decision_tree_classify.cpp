@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/decision_tree/decision_tree_classify_main.cpp"
-#include "mlpack_decision_tree.hpp"
+#include "mlpack_binding_decision_tree_classify.hpp"
 
 namespace duckdb {
 

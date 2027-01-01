@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/adaboost/adaboost_classify_main.cpp"
-#include "mlpack_adaboost.hpp"
+#include "mlpack_binding_adaboost_classify.hpp"
 
 namespace duckdb {
 

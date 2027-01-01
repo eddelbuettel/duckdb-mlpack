@@ -1,6 +1,6 @@
 #define BINDING_TYPE BINDING_TYPE_DUCKDB
 #include "mlpack/methods/naive_bayes/nbc_classify_main.cpp"
-#include "mlpack_naive_bayes.hpp"
+#include "mlpack_binding_nbc_classify.hpp"
 
 namespace duckdb {
 
