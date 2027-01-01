@@ -203,6 +203,13 @@ static void LoadInternal(ExtensionLoader &loader) {
 	                      "regression");
 	RegisterPredictFunction(loader, "lars_pred", MlpackLARSPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts responses given 'new_data' and previously-fit LARS 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_lars_fit", MlpackBindingLarsTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Fits lars regression of 'responses' given 'data' and 'parameters'.", "regression");
+	RegisterBindingPredictFunction(loader, "binding_lars_pred", MlpackBindingLarsPredictTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Predicts responses given previously-fit lars regression 'model', 'new_data' and 'parameters'.");
 
 	// Register naive bayes example train and prediction function
 	RegisterTrainFunction(
