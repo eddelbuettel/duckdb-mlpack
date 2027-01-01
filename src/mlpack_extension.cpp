@@ -127,6 +127,13 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "linear_regression_pred", MlpackLinearRegressionPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts responses given 'new_data' and previously-fit linear regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_linear_regression_fit", MlpackBindingLinearRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+		"labels", "Fits linear regression classification of 'responses' given 'data' and 'parameters'.", "regression");
+	RegisterBindingPredictFunction(loader, "binding_linear_regression_pred", MlpackBindingLinearRegressionPredictTableFunction,
+								   MlpackBindingPredictTableBindDouble,
+								   "Predicts responses given previously-fit linear regression 'model', 'new_data' and 'parameters'.");
 
 	// Register logistic regression example fit and prediction
 	RegisterTrainFunction(
@@ -238,7 +245,7 @@ static void LoadInternal(ExtensionLoader &loader) {
 	                        "Predicts classification given 'new_data' and previously-fit softmax regression 'model'.");
 	// Binding variants
 	RegisterBindingTrainFunction(
-	    loader, "binding_softmax_regression_train", MlpackBindingSoftmaxRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+	    loader, "binding_softmax_regression_fit", MlpackBindingSoftmaxRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
 		"labels", "Trains softmax regression classification of 'labels' given 'data' and 'parameters'.", "classification");
 	RegisterBindingPredictFunction(loader, "binding_softmax_regression_pred", MlpackBindingSoftmaxRegressionClassifyTableFunction,
 								   MlpackBindingPredictTableBindInt,

@@ -12,4 +12,11 @@ void MlpackLinearRegressionTrainTableFunction(ClientContext &context, TableFunct
 
 void MlpackLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
 
+// Binding variants
+void MlpackBindingLinearRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p,
+													 DataChunk &output);
+void MlpackBindingLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p,
+													   DataChunk &output);
+
+
 } // namespace duckdb
