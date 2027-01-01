@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingBayesianLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingBayesianLinearRegressionPredictTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                               DataChunk &output);
 
 } // namespace duckdb

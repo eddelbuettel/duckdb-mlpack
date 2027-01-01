@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingLogisticRegressionClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingLogisticRegressionClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                          DataChunk &output);
 
 } // namespace duckdb

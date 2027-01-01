@@ -42,7 +42,8 @@ unique_ptr<FunctionData> MlpackTrainTableBindDouble(ClientContext &context, Tabl
 // Binding 'train' function interface for regression receiving 'feature, labels, params' and
 // returning model as JSON string in two-column (previous format, '<key, json>') model table
 unique_ptr<FunctionData> MlpackBindingTrainTableBindVarchar(ClientContext &context, TableFunctionBindInput &input,
-															vector<LogicalType> &return_types, vector<Identifier> &names) {
+                                                            vector<LogicalType> &return_types,
+                                                            vector<Identifier> &names) {
 	auto resdata = make_uniq<MlpackModelData>();
 	resdata->features = input.inputs[0].GetValue<std::string>();
 	resdata->labels = input.inputs[1].GetValue<std::string>();
@@ -84,7 +85,8 @@ unique_ptr<FunctionData> MlpackPredictTableBindInt(ClientContext &context, Table
 }
 // Binding 'predict' function receiving 'model, features, parameters' and returning integer classifications
 unique_ptr<FunctionData> MlpackBindingPredictTableBindInt(ClientContext &context, TableFunctionBindInput &input,
-														  vector<LogicalType> &return_types, vector<Identifier> &names) {
+                                                          vector<LogicalType> &return_types,
+                                                          vector<Identifier> &names) {
 	auto resdata = make_uniq<MlpackModelData>();
 	resdata->model = input.inputs[0].GetValue<std::string>();
 	resdata->features = input.inputs[1].GetValue<std::string>();
@@ -97,7 +99,8 @@ unique_ptr<FunctionData> MlpackBindingPredictTableBindInt(ClientContext &context
 }
 // Binding 'predict' function receiving 'model, features, parameters' and returning double probabilities (or fits)
 unique_ptr<FunctionData> MlpackBindingPredictTableBindDouble(ClientContext &context, TableFunctionBindInput &input,
-															 vector<LogicalType> &return_types, vector<Identifier> &names) {
+                                                             vector<LogicalType> &return_types,
+                                                             vector<Identifier> &names) {
 	auto resdata = make_uniq<MlpackModelData>();
 	resdata->model = input.inputs[0].GetValue<std::string>();
 	resdata->features = input.inputs[1].GetValue<std::string>();
@@ -108,7 +111,6 @@ unique_ptr<FunctionData> MlpackBindingPredictTableBindDouble(ClientContext &cont
 	resdata->names = names;
 	return std::move(resdata);
 }
-
 
 // Standard 'probabilities' (or fitted values) function receiving 'features, model' and returning
 // double values

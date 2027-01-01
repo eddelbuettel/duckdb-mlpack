@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingSoftmaxRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingSoftmaxRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                      DataChunk &output);
 
 } // namespace duckdb

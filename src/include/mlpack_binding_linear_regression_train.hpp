@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingLinearRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingLinearRegressionTrainTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                     DataChunk &output);
 
 } // namespace duckdb

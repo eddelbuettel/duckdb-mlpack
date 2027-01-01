@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingDecisionTreeClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingDecisionTreeClassifyTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                    DataChunk &output);
 
 } // namespace duckdb

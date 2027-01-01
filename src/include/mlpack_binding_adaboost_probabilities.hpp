@@ -7,6 +7,7 @@
 
 namespace duckdb {
 
-void MlpackBindingAdaboostProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p, DataChunk &output);
+void MlpackBindingAdaboostProbabilitiesTableFunction(ClientContext &context, TableFunctionInput &data_p,
+                                                     DataChunk &output);
 
 } // namespace duckdb
