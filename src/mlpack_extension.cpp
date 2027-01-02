@@ -15,6 +15,34 @@
 #include "mlpack_random_forest.hpp"
 #include "mlpack_softmax_regression.hpp"
 
+#include "mlpack_binding_adaboost_classify.hpp"
+#include "mlpack_binding_adaboost_probabilities.hpp"
+#include "mlpack_binding_adaboost_train.hpp"
+#include "mlpack_binding_bayesian_linear_regression_predict.hpp"
+#include "mlpack_binding_bayesian_linear_regression_train.hpp"
+#include "mlpack_binding_decision_tree_classify.hpp"
+#include "mlpack_binding_decision_tree_probabilities.hpp"
+#include "mlpack_binding_decision_tree_train.hpp"
+#include "mlpack_binding_lars_predict.hpp"
+#include "mlpack_binding_lars_train.hpp"
+#include "mlpack_binding_linear_regression_predict.hpp"
+#include "mlpack_binding_linear_regression_train.hpp"
+#include "mlpack_binding_linear_svm_classify.hpp"
+#include "mlpack_binding_linear_svm_scores.hpp"
+#include "mlpack_binding_linear_svm_train.hpp"
+#include "mlpack_binding_logistic_regression_classify.hpp"
+#include "mlpack_binding_logistic_regression_probabilities.hpp"
+#include "mlpack_binding_logistic_regression_train.hpp"
+#include "mlpack_binding_nbc_classify.hpp"
+#include "mlpack_binding_nbc_probabilities.hpp"
+#include "mlpack_binding_nbc_train.hpp"
+#include "mlpack_binding_random_forest_classify.hpp"
+#include "mlpack_binding_random_forest_probabilities.hpp"
+#include "mlpack_binding_random_forest_train.hpp"
+#include "mlpack_binding_softmax_regression_classify.hpp"
+#include "mlpack_binding_softmax_regression_probabilities.hpp"
+#include "mlpack_binding_softmax_regression_train.hpp"
+
 #include <duckdb.hpp>
 #include <duckdb/common/exception.hpp>
 #include <duckdb/common/string_util.hpp>
@@ -61,6 +89,14 @@ static void RegisterTrainFunction(ExtensionLoader &loader, string suffix, table_
 	    {LogicalType::VARCHAR, LogicalType::VARCHAR, LogicalType::VARCHAR, LogicalType::VARCHAR}, function, bind,
 	    {"data", target, "parameters", "model"}, description, {"mlpack", "machine learning", category});
 }
+// Three-parameter supervised train/fit functions: data, labels|responses, parameters
+static void RegisterBindingTrainFunction(ExtensionLoader &loader, string suffix, table_function_t function,
+                                         table_function_bind_t bind, const string &target, const string &description,
+                                         const string &category) {
+	RegisterMlpackTableFunction(loader, "mlpack_" + suffix,
+	                            {LogicalType::VARCHAR, LogicalType::VARCHAR, LogicalType::VARCHAR}, function, bind,
+	                            {"data", target, "parameters"}, description, {"mlpack", "machine learning", category});
+}
 
 // Two-parameter prediction functions: new_data, model
 static void RegisterPredictFunction(ExtensionLoader &loader, string suffix, table_function_t function,
@@ -68,6 +104,13 @@ static void RegisterPredictFunction(ExtensionLoader &loader, string suffix, tabl
 	RegisterMlpackTableFunction(loader, "mlpack_" + suffix, {LogicalType::VARCHAR, LogicalType::VARCHAR}, function,
 	                            bind, {"new_data", "model"}, description,
 	                            {"mlpack", "machine learning", "classification"});
+}
+// Three-parameter prediction functions: model, new_data, parameters
+static void RegisterBindingPredictFunction(ExtensionLoader &loader, string suffix, table_function_t function,
+                                           table_function_bind_t bind, const string &description) {
+	RegisterMlpackTableFunction(
+	    loader, "mlpack_" + suffix, {LogicalType::VARCHAR, LogicalType::VARCHAR, LogicalType::VARCHAR}, function, bind,
+	    {"model", "new_data", "parameters"}, description, {"mlpack", "machine learning", "classification"});
 }
 
 // Function loading
@@ -83,6 +126,17 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "adaboost_pred", MlpackAdaboostPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit adaboost 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_adaboost_train", MlpackBindingAdaboostTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+	    "labels", "Trains adaboost classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_adaboost_pred", MlpackBindingAdaboostClassifyTableFunction, MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit adaboost 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_adaboost_prob", MlpackBindingAdaboostProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit adaboost 'model', 'new_data' and 'parameters'.");
 
 	// Register kmeans example clustering function
 	RegisterMlpackTableFunction(
@@ -98,6 +152,15 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "linear_regression_pred", MlpackLinearRegressionPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts responses given 'new_data' and previously-fit linear regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(loader, "binding_linear_regression_fit",
+	                             MlpackBindingLinearRegressionTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+	                             "labels", "Fits linear regression of 'responses' given 'data' and 'parameters'.",
+	                             "regression");
+	RegisterBindingPredictFunction(
+	    loader, "binding_linear_regression_pred", MlpackBindingLinearRegressionPredictTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Predicts responses given previously-fit linear regression 'model', 'new_data' and 'parameters'.");
 
 	// Register logistic regression example fit and prediction
 	RegisterTrainFunction(
@@ -108,6 +171,19 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "logistic_regression_pred", MlpackLogisticRegressionPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit logistic regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_logistic_regression_train", MlpackBindingLogisticRegressionTrainTableFunction,
+	    MlpackBindingTrainTableBindVarchar, "labels",
+	    "Trains logistic regression classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_logistic_regression_pred", MlpackBindingLogisticRegressionClassifyTableFunction,
+	    MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit logistic regression 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_logistic_regression_prob", MlpackBindingLogisticRegressionProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit logistic regression 'model', 'new_data' and 'parameters'.");
 
 	// Register random forest example train and prediction function
 	RegisterTrainFunction(
@@ -120,6 +196,19 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "random_forest_prob", MlpackRandomForestProbabilityTableFunction,
 	                        MlpackPredictTableBindDouble,
 	                        "Classification probabilities given 'new_data' and previously-fit random forest 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(loader, "binding_random_forest_train", MlpackBindingRandomForestTrainTableFunction,
+	                             MlpackBindingTrainTableBindVarchar, "labels",
+	                             "Trains random forest classification of 'labels' given 'data' and 'parameters'.",
+	                             "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_random_forest_pred", MlpackBindingRandomForestClassifyTableFunction,
+	    MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit random forest 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_random_forest_prob", MlpackBindingRandomForestProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit random forest 'model', 'new_data' and 'parameters'.");
 
 	// Register bayesian linear regression example fit and prediction
 	RegisterTrainFunction(
@@ -131,6 +220,15 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    loader, "bayesian_linear_regression_pred", MlpackBayesianLinearRegressionPredictTableFunction,
 	    MlpackPredictTableBindInt,
 	    "Predicts responses given 'new_data' and previously-fit Bayesian linear regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_bayesian_linear_regression_fit", MlpackBindingBayesianLinearRegressionTrainTableFunction,
+	    MlpackBindingTrainTableBindVarchar, "labels",
+	    "Fits Bayesian linear regression of 'responses' given 'data' and 'parameters'.", "regression");
+	RegisterBindingPredictFunction(
+	    loader, "binding_bayesian_linear_regression_pred", MlpackBindingBayesianLinearRegressionPredictTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Predicts responses given previously-fit Bayesian linear regression 'model', 'new_data' and 'parameters'.");
 
 	// Register lars example fit and prediction
 	RegisterTrainFunction(loader, "lars_fit", MlpackLARSTrainTableFunction, MlpackTrainTableBindInt, "responses",
@@ -138,6 +236,13 @@ static void LoadInternal(ExtensionLoader &loader) {
 	                      "regression");
 	RegisterPredictFunction(loader, "lars_pred", MlpackLARSPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts responses given 'new_data' and previously-fit LARS 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(loader, "binding_lars_fit", MlpackBindingLarsTrainTableFunction,
+	                             MlpackBindingTrainTableBindVarchar, "labels",
+	                             "Fits lars regression of 'responses' given 'data' and 'parameters'.", "regression");
+	RegisterBindingPredictFunction(
+	    loader, "binding_lars_pred", MlpackBindingLarsPredictTableFunction, MlpackBindingPredictTableBindDouble,
+	    "Predicts responses given previously-fit lars regression 'model', 'new_data' and 'parameters'.");
 
 	// Register naive bayes example train and prediction function
 	RegisterTrainFunction(
@@ -146,6 +251,17 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "naive_bayes_pred", MlpackNaiveBayesPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit naive bayes 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_naive_bayes_train", MlpackBindingNbcTrainTableFunction, MlpackBindingTrainTableBindVarchar,
+	    "labels", "Trains naive bayes classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_naive_bayes_pred", MlpackBindingNbcClassifyTableFunction, MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit naive bayes 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_naive_bayes_prob", MlpackBindingNbcProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit naive bayes forest 'model', 'new_data' and 'parameters'.");
 
 	// Register decision tree example train and prediction function
 	RegisterTrainFunction(
@@ -155,6 +271,19 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "decision_tree_pred", MlpackDecisionTreePredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit decision tree 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(loader, "binding_decision_tree_train", MlpackBindingDecisionTreeTrainTableFunction,
+	                             MlpackBindingTrainTableBindVarchar, "labels",
+	                             "Trains decision tree classification of 'labels' given 'data' and 'parameters'.",
+	                             "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_decision_tree_pred", MlpackBindingDecisionTreeClassifyTableFunction,
+	    MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit decision tree 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_decision_tree_prob", MlpackBindingDecisionTreeProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit decision tree 'model', 'new_data' and 'parameters'.");
 
 	// Register softmax regression example fit and prediction function
 	RegisterTrainFunction(
@@ -164,6 +293,19 @@ static void LoadInternal(ExtensionLoader &loader) {
 	RegisterPredictFunction(loader, "softmax_regression_pred", MlpackSoftmaxRegressionPredictTableFunction,
 	                        MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit softmax regression 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(
+	    loader, "binding_softmax_regression_fit", MlpackBindingSoftmaxRegressionTrainTableFunction,
+	    MlpackBindingTrainTableBindVarchar, "labels",
+	    "Trains softmax regression classification of 'labels' given 'data' and 'parameters'.", "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_softmax_regression_pred", MlpackBindingSoftmaxRegressionClassifyTableFunction,
+	    MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit softmax regression 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(
+	    loader, "binding_softmax_regression_prob", MlpackBindingSoftmaxRegressionProbabilitiesTableFunction,
+	    MlpackBindingPredictTableBindDouble,
+	    "Classification probabilities given previously-fit softmax regression 'model', 'new_data' and 'parameters'.");
 
 	// Register linear svm example train and prediction function
 	RegisterTrainFunction(
@@ -172,6 +314,19 @@ static void LoadInternal(ExtensionLoader &loader) {
 	    "classification");
 	RegisterPredictFunction(loader, "linear_svm_pred", MlpackLinearSVMPredictTableFunction, MlpackPredictTableBindInt,
 	                        "Predicts classification given 'new_data' and previously-fit linear svm 'model'.");
+	// Binding variants
+	RegisterBindingTrainFunction(loader, "binding_linear_svm_train", MlpackBindingLinearSvmTrainTableFunction,
+	                             MlpackBindingTrainTableBindVarchar, "labels",
+	                             "Trains linear svm classification of 'labels' given 'data' and 'parameters'.",
+	                             "classification");
+	RegisterBindingPredictFunction(
+	    loader, "binding_linear_svm_pred", MlpackBindingLinearSvmClassifyTableFunction,
+	    MlpackBindingPredictTableBindInt,
+	    "Predicts classification given previously-fit linear svm 'model', 'new_data' and 'parameters'.");
+	RegisterBindingPredictFunction(loader, "binding_linear_svm_scores", MlpackBindingLinearSvmScoresTableFunction,
+	                               MlpackBindingPredictTableBindDouble,
+	                               "Classification scores (not probabilities) given previously-fit linear svm 'model', "
+	                               "'new_data' and 'parameters'.");
 
 	// Register settings 'verbose' and 'silent'
 	auto &config = DBConfig::GetConfig(dbinstance);

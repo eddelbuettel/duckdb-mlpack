@@ -49,6 +49,33 @@ include_directories(src/include)
 include_directories(${MLPACK_INCLUDE_DIRS})
 
 set(EXTENSION_SOURCES
+    src/mlpack_binding_adaboost_train.cpp
+    src/mlpack_binding_adaboost_classify.cpp
+    src/mlpack_binding_adaboost_probabilities.cpp
+    src/mlpack_binding_bayesian_linear_regression_train.cpp
+    src/mlpack_binding_bayesian_linear_regression_predict.cpp
+    src/mlpack_binding_decision_tree_train.cpp
+    src/mlpack_binding_decision_tree_classify.cpp
+    src/mlpack_binding_decision_tree_probabilities.cpp
+    src/mlpack_binding_lars_train.cpp
+    src/mlpack_binding_lars_predict.cpp
+    src/mlpack_binding_linear_regression_train.cpp
+    src/mlpack_binding_linear_regression_predict.cpp
+    src/mlpack_binding_linear_svm_train.cpp
+    src/mlpack_binding_linear_svm_classify.cpp
+    src/mlpack_binding_linear_svm_scores.cpp
+    src/mlpack_binding_logistic_regression_train.cpp
+    src/mlpack_binding_logistic_regression_classify.cpp
+    src/mlpack_binding_logistic_regression_probabilities.cpp
+    src/mlpack_binding_nbc_train.cpp
+    src/mlpack_binding_nbc_classify.cpp
+    src/mlpack_binding_nbc_probabilities.cpp
+    src/mlpack_binding_rf_train.cpp
+    src/mlpack_binding_rf_classify.cpp
+    src/mlpack_binding_rf_probabilities.cpp
+    src/mlpack_binding_softmax_regression_train.cpp
+    src/mlpack_binding_softmax_regression_classify.cpp
+    src/mlpack_binding_softmax_regression_probabilities.cpp
     src/duckdb_utilities.cpp
     src/mlpack_adaboost.cpp
     src/mlpack_bayesian_linear_regression.cpp

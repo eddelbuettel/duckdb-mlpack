@@ -41,6 +41,28 @@ arma::Mat<T> get_armadillo_matrix_transposed(ClientContext &context, std::string
 }
 
 template <typename T>
+arma::Mat<T> get_armadillo_matrix(ClientContext &context, std::string &table) {
+	Connection con(*context.db);
+
+	std::string query = std::string("SELECT * FROM ") + table + std::string(";");
+	auto result = con.Query(query);
+
+	idx_t n = result->RowCount(), k = result->ColumnCount();
+	arma::Mat<T> m(n, k);
+	idx_t row = 0;
+	while (auto chunk = result->Fetch() && row < n) {
+		for (idx_t row_idx = 0; row_idx < n; ++row_idx) {
+			arma::Row<T> r(k);
+			for (idx_t col_idx = 0; col_idx < k; col_idx++) {
+				r(col_idx) = result->Collection().GetValue(col_idx, row_idx).GetValue<T>();
+			}
+			m.row(row++) = r;
+		}
+	}
+	return m;
+}
+
+template <typename T>
 arma::Row<T> get_armadillo_row(ClientContext &context, std::string &table) {
 	arma::Mat<T> m = get_armadillo_matrix_transposed<T>(context, table);
 	assert(m.n_rows == 1);
