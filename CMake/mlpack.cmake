@@ -203,6 +203,7 @@ set(CEREAL_FETCH_VERSION "1.3.2")
 #set(MLPACK_FETCH_VERSION "latest")
 #set(MLPACK_FETCH_VERSION "4.8.0")
 set(MLPACK_FETCH_VERSION "duckdb")
+set(MLPACK_DONT_FIND_MLPACK "on")
 
 # Set required standard to C++17, if it's not already set.
 if (NOT CMAKE_CXX_STANDARD)
